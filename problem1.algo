@@ -1,0 +1,45 @@
+ALGORITHM sumdistnct
+VAR
+     A[], B[] : INTEGER
+     i, j, sum, n, m : INTEGER
+     found : BOOLEAN
+
+BEGIN
+    n:= length(A)
+    m:= length(B)
+
+    FOR i FROM 0 TO n-1 STEP 1  DO
+        read(A[i])
+    END_FOR
+
+    FOR i FROM 0 TO m-1 STEP 1  DO
+        read(B[i])        
+    END_FOR
+
+    sum:= 0
+    
+     FOR i FROM 0 TO n-1 STEP 1  DO
+        found:= false
+     FOR j FROM 0 TO m-1 STEP 1  DO
+        IF (A[i] = B[j]) THEN
+            found:= true
+        END_IF
+     END_FOR
+     IF (found:= false) THEN
+        sum:= sum + A[i]
+     END_IF
+     END_FOR
+
+    FOR i FROM 0 TO m-1 STEP 1  DO
+        found:= false
+        FOR j FROM 0 TO n-1 STEP 1  DO
+          IF (B[i] = A[j]) THEN
+            found:= true
+          END_IF
+        END_FOR
+        IF (found:= false) THEN
+            sum:= sum + B[i]
+        END_IF
+    END_FOR
+    write(sum)
+END

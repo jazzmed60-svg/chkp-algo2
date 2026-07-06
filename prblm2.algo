@@ -1,0 +1,45 @@
+FUNCTION dot_product(v1, v2, n): INTEGER
+VAR
+    i, ps : INTEGER
+BEGIN
+    ps:= 0
+
+    FOR i FROM 0 TO n-1 STEP 1 DO
+        ps:= ps + v1[i] * v2[i]
+    END_FOR
+
+    RETURN ps
+END
+
+
+ALGORITHM dotscaler
+VAR
+    v1[], v2[] : INTEGER
+    n, p, i, j, ps : INTEGER
+BEGIN
+
+    Read(p)
+
+    FOR i FROM 1 TO p STEP 1 DO
+
+        Read(n)
+
+        FOR j FROM 0 TO n-1 STEP 1 DO
+            Read(v1[j])
+        END_FOR
+
+        FOR j FROM 0 TO n-1 STEP 1 DO
+            Read(v2[j])
+        END_FOR
+
+        ps:= dot_product(v1, v2, n)
+
+        IF (ps = 0) THEN
+            Write("The vectors are orthogonal")
+        ELSE
+            Write("The vectors are not orthogonal")
+        END_IF
+
+    END_FOR
+
+END

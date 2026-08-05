@@ -1,45 +1,65 @@
-ALGORITHM sumdistnct
+ALGORITHM SumDistinct
+
 VAR
-     A[], B[] : INTEGER
-     i, j, sum, n, m : INTEGER
-     found : BOOLEAN
+    set1[], set2[] : INTEGER
+    size1, size2 : INTEGER
+    i, j, sum : INTEGER
+    found : BOOLEAN
 
 BEGIN
-    n:= length(A)
-    m:= length(B)
 
-    FOR i FROM 0 TO n-1 STEP 1  DO
-        read(A[i])
+    // Read the sizes of the two sets
+    Read(size1)
+    Read(size2)
+
+    // Read the elements of the first set
+    FOR i FROM 0 TO size1 - 1 STEP 1 DO
+        Read(set1[i])
     END_FOR
 
-    FOR i FROM 0 TO m-1 STEP 1  DO
-        read(B[i])        
+    // Read the elements of the second set
+    FOR i FROM 0 TO size2 - 1 STEP 1 DO
+        Read(set2[i])
     END_FOR
 
-    sum:= 0
-    
-     FOR i FROM 0 TO n-1 STEP 1  DO
-        found:= false
-     FOR j FROM 0 TO m-1 STEP 1  DO
-        IF (A[i] = B[j]) THEN
-            found:= true
-        END_IF
-     END_FOR
-     IF (found:= false) THEN
-        sum:= sum + A[i]
-     END_IF
-     END_FOR
+    // Initialize the sum
+    sum := 0
 
-    FOR i FROM 0 TO m-1 STEP 1  DO
-        found:= false
-        FOR j FROM 0 TO n-1 STEP 1  DO
-          IF (B[i] = A[j]) THEN
-            found:= true
-          END_IF
+    // Add elements that appear only in the first set
+    FOR i FROM 0 TO size1 - 1 STEP 1 DO
+
+        found := false
+
+        FOR j FROM 0 TO size2 - 1 STEP 1 DO
+            IF (set1[i] = set2[j]) THEN
+                found := true
+            END_IF
         END_FOR
-        IF (found:= false) THEN
-            sum:= sum + B[i]
+
+        IF (found = false) THEN
+            sum := sum + set1[i]
         END_IF
+
     END_FOR
-    write(sum)
+
+    // Add elements that appear only in the second set
+    FOR i FROM 0 TO size2 - 1 STEP 1 DO
+
+        found := false
+
+        FOR j FROM 0 TO size1 - 1 STEP 1 DO
+            IF (set2[i] = set1[j]) THEN
+                found := true
+            END_IF
+        END_FOR
+
+        IF (found = false) THEN
+            sum := sum + set2[i]
+        END_IF
+
+    END_FOR
+
+    // Display the result
+    Write(sum)
+
 END

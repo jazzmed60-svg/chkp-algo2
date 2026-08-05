@@ -1,36 +1,57 @@
-PROCEDURE dot_product(v1, v2, n, ps)
+PROCEDURE dot_product(vector1, vector2, size, dotProduct)
+
 VAR
-    i: INTEGER
+    index : INTEGER
+
 BEGIN
-    ps:= 0
-    FOR i FROM 0 TO n-1 STEP 1  DO
-        ps:= ps + v1[i] * v2[i]
+
+    // Initialize the dot product
+    dotProduct := 0
+
+    // Calculate the dot product
+    FOR index FROM 0 TO size - 1 STEP 1 DO
+        dotProduct := dotProduct + vector1[index] * vector2[index]
     END_FOR
+
 END
 
-ALGORITHM dotscaler
+
+ALGORITHM DotScaler
+
 VAR
-    v1[], v2[] : INTEGER
-    n, p, i, ps : INTEGER
+    vector1[], vector2[] : INTEGER
+    size, numberOfPairs, pair, index, dotProduct : INTEGER
+
 BEGIN
 
-    Read(p)
-    FOR i FROM 1 TO p STEP 1  DO
-        read(n)
-        FOR j FROM 0 TO n-1 STEP 1  DO
-           Read(v1[j])
-        END_FOR
-        FOR j FROM 0 TO n-1 STEP 1  DO
-           Read(v2[j])
+    // Read the number of vector pairs
+    Read(numberOfPairs)
+
+    FOR pair FROM 1 TO numberOfPairs STEP 1 DO
+
+        // Read the size of the vectors
+        Read(size)
+
+        // Read the first vector
+        FOR index FROM 0 TO size - 1 STEP 1 DO
+            Read(vector1[index])
         END_FOR
 
-        Call dot_product(v1, v2, n, ps)
+        // Read the second vector
+        FOR index FROM 0 TO size - 1 STEP 1 DO
+            Read(vector2[index])
+        END_FOR
 
-        IF (ps = 0) THEN
-          write("the vectors are orthogonal" )
+        // Call the procedure to calculate the dot product
+        Call dot_product(vector1, vector2, size, dotProduct)
+
+        // Check if the vectors are orthogonal
+        IF (dotProduct = 0) THEN
+            Write("The vectors are orthogonal")
         ELSE
-         Write("The vectors are not orthogonal")
+            Write("The vectors are not orthogonal")
         END_IF
+
     END_FOR
 
 END
